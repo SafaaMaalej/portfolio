@@ -1,0 +1,133 @@
+﻿/* ===== Couleurs ===== */
+:root{
+  --nuit:#0F172A; --violet:#7C3AED; --violet-clair:#A78BFA; --bleu:#3B82F6;
+  --turquoise:#06B6D4; --lavande:#EDE9FE; --fond:#F8FAFC; --texte:#1E293B;
+  --carte:rgba(255,255,255,.85);
+  --degrade:linear-gradient(135deg,#7C3AED,#3B82F6,#06B6D4);
+  /* degrade plus fonce : texte blanc lisible dessus */
+  --degrade-fort:linear-gradient(135deg,#6D28D9,#1D4ED8,#0E7490);
+}
+[data-bs-theme="dark"]{ --fond:#0B1120; --texte:#E2E8F0; --carte:rgba(30,41,59,.8); }
+
+body{font-family:Inter,sans-serif;background:var(--fond);color:var(--texte);overflow-x:hidden}
+h1,h2,h3,h4,h5,.logo{font-family:Poppins,sans-serif;font-weight:700}
+a{color:var(--violet)}
+[data-bs-theme="dark"] a{color:var(--violet-clair)}
+section{padding:4.5rem 0}
+
+/* ===== Navbar ===== */
+.navbar{background:rgba(15,23,42,.95)}
+.navbar .nav-link.active,.navbar .dropdown-toggle.active{color:var(--violet-clair)!important;font-weight:600}
+.dropdown-item.active{background:var(--degrade-fort)}
+.logo{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--degrade-fort);color:#fff!important;text-decoration:none}
+
+/* ===== Hero et entetes ===== */
+.hero,.entete{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(circle at 15% 20%,rgba(124,58,237,.55),transparent 45%),
+             radial-gradient(circle at 85% 80%,rgba(59,130,246,.45),transparent 45%),var(--nuit)}
+.hero{padding:6rem 0}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.entete{padding:4rem 0;text-align:center}
+.forme{position:absolute;border-radius:40% 60% 55% 45%;background:var(--degrade);opacity:.18;width:220px;height:220px;animation:flotter 9s ease-in-out infinite;pointer-events:none}
+.forme.un{top:-60px;right:8%} .forme.deux{bottom:-80px;left:5%}
+.hero .container,.entete .container{position:relative}
+#texte-anime{color:#67E8F9}
+@keyframes flotter{50%{transform:translateY(-14px)}}
+
+/* ===== Elements ===== */
+.titre{text-align:center;margin-bottom:2.5rem}
+.titre::after{content:"";display:block;width:70px;height:5px;border-radius:9px;background:var(--degrade);margin:.7rem auto 0}
+.carte{background:var(--carte);border:1px solid rgba(167,139,250,.3);border-radius:20px;padding:1.5rem;height:100%;box-shadow:0 10px 30px rgba(15,23,42,.08);transition:transform .3s,box-shadow .3s}
+.carte:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(124,58,237,.22)}
+.carte>img{width:100%;border-radius:14px;margin-bottom:1rem}
+.question,.question:hover,#contact:hover,#contact{transform:none}
+.question{height:auto}
+.icone{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--degrade-fort);color:#fff;font-size:1.5rem;margin-bottom:.8rem;flex-shrink:0}
+.badge-t{display:inline-block;background:var(--lavande);color:#4C1D95;border-radius:20px;padding:.35rem .8rem;margin:.2rem;font-size:.85rem;font-weight:600}
+.btn-degrade{background:var(--degrade-fort);color:#fff!important;border:0;border-radius:30px;padding:.65rem 1.4rem;font-weight:600;transition:transform .2s,box-shadow .2s}
+.btn-degrade:hover{color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,.45)}
+.compteur{font-size:2.8rem;font-weight:800;color:var(--violet);font-family:Poppins}
+[data-bs-theme="dark"] .compteur{color:var(--violet-clair)}
+.emplacement{border:2px dashed var(--violet-clair);border-radius:14px;padding:.8rem;text-align:center;font-size:.85rem;margin-top:.8rem}
+
+/* ===== Timeline ===== */
+.timeline{position:relative;max-width:960px;margin:auto}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:25px;width:4px;background:var(--degrade)}
+.etape{position:relative;padding-left:75px;margin-bottom:2.5rem}
+.etape>.icone{position:absolute;left:1px;top:0}
+@media(min-width:992px){
+  .timeline::before{left:calc(50% - 2px)}
+  .etape{width:50%;padding:0 50px 0 0}
+  .etape>.icone{left:auto;right:-26px}
+  .etape:nth-child(even){margin-left:50%;padding:0 0 0 50px}
+  .etape:nth-child(even)>.icone{right:auto;left:-26px}
+}
+
+/* ===== Competences, quiz, divers ===== */
+.progress{height:8px}
+.progress-bar{background:var(--degrade)}
+.question.bonne{border:2px solid #16A34A}
+.question.mauvaise{border:2px solid #DC2626}
+.reponse{display:block;border-radius:10px;padding:.45rem .7rem;margin:.25rem 0;cursor:pointer}
+.reponse:hover{background:rgba(167,139,250,.18)}
+.reponse.vrai{background:#DCFCE7;color:#14532D;font-weight:600}
+.reponse.faux{background:#FEE2E2;color:#7F1D1D;font-weight:600}
+.barre-quiz{position:sticky;top:70px;z-index:5;background:var(--fond);padding:.8rem 0}
+footer{background:var(--nuit);color:#CBD5E1;padding:3rem 0 1.5rem}
+footer a{color:var(--violet-clair)!important;text-decoration:none}
+#retour-haut{position:fixed;right:20px;bottom:20px;display:none;width:46px;height:46px;border-radius:50%;z-index:20;padding:0}
+
+/* apparition au defilement */
+.cache{opacity:0;translate:0 30px}
+.apparait{transition:opacity .6s,translate .6s,transform .3s,box-shadow .3s}
+
+/* accessibilite */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* couleur des liens du menu (contraste) */
+.navbar .nav-link{color:#E2E8F0}
+.navbar .dropdown-item{color:#E2E8F0}
+.navbar .dropdown-item.active{color:#fff}
+/* ===== Images - Parcours académique ===== */
+
+.timeline .carte img {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin: 1.2rem auto 0;
+    padding: 8px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.timeline .carte img:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .timeline .carte img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* ===== Logos des clubs ===== */
+.carte>img.logo-club{
+  display:block;
+  width:120px;
+  height:120px;
+  object-fit:contain;
+  margin:0 auto 1rem;
+  padding:8px;
+  background:#fff;
+  border:1px solid rgba(124,58,237,.12);
+  border-radius:16px;
+  box-shadow:0 4px 15px rgba(15,23,42,.08);
+}
